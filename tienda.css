@@ -181,7 +181,7 @@ section .wave {
    Cada capa tapa el amarillo desde arriba hasta su borde ondulado;
    los bordes quedan casi al mismo nivel, separados ~10vh entre sí. */
 section .wave span {
-  --alto: 60vh;        /* hasta dónde baja la capa */
+  --alto: 50vh;        /* hasta dónde baja la capa */
   --amplitud: 7vh;     /* alto de la ola */
   position: absolute;
   top: 0;
