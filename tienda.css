@@ -300,8 +300,3 @@ main .nav-tabs .nav-link {
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  section .wave span {
-    animation: none;
-  }
-}
