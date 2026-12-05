@@ -204,7 +204,7 @@ section .wave span {
 
 /* capa de adelante: blanca, la más alta */
 section .wave span:nth-child(1) {
-  --alto: 45vh;
+  --alto: 40vh;
   --amplitud: 8vh;
   z-index: 3;
   animation-duration: 8s;
@@ -212,7 +212,7 @@ section .wave span:nth-child(1) {
 
 /* capas de atrás: blanco semitransparente, 10vh y 20vh más abajo */
 section .wave span:nth-child(2) {
-  --alto: 50vh;
+  --alto: 52vh;
   --amplitud: 12vh;
   z-index: 2;
   opacity: 0.5;
