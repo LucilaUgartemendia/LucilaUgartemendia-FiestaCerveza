@@ -204,16 +204,16 @@ section .wave span {
 
 /* capa de adelante: blanca, la más alta */
 section .wave span:nth-child(1) {
-  --alto: 55vh;
-  --amplitud: 6vh;
+  --alto: 45vh;
+  --amplitud: 8vh;
   z-index: 3;
   animation-duration: 10s;
 }
 
 /* capas de atrás: blanco semitransparente, 10vh y 20vh más abajo */
 section .wave span:nth-child(2) {
-  --alto: 62vh;
-  --amplitud: 7vh;
+  --alto: 52vh;
+  --amplitud: 9vh;
   z-index: 2;
   opacity: 0.5;
   background-position: 25% bottom, left top;
@@ -222,12 +222,12 @@ section .wave span:nth-child(2) {
 }
 
 section .wave span:nth-child(3) {
-  --alto: 82vh;
-  --amplitud: 8vh;
+  --alto: 62vh;
+  --amplitud: 10vh;
   z-index: 1;
   opacity: 0.35;
   background-position: 60% bottom, left top;
-  animation-duration: 24s;
+  animation-duration: 20s;
 }
 
 @keyframes ola {
