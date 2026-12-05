@@ -126,12 +126,6 @@
 @media screen and (max-width: 577px) {
 }
 
-/* En celular el bloque de preguntas tenía más sangría (p-3) que el resto y quedaba desalineado */
-@media (max-width: 767.98px) {
-    section.row.p-3 {
-        padding: 0 !important;
-    }
-}
 
 /* Las listas perdían la sangría por el reset global (padding: 0) y la viñeta quedaba afuera */
 main ul {
@@ -143,22 +137,30 @@ main ul {
 /* ------------------------------------------------------------------------------------------- */
 
 .form-consulta {
-    --campo-bg: rgba(253, 173, 0, 0.2);
-    /* naranja suave */
+    --campo-bg: rgba(40, 14, 63, 0.06);
+    /* violeta casi transparente */
+    --campo-hover: rgba(40, 14, 63, 0.14);
+    --campo-foco: rgba(40, 14, 63, 0.25);
     --campo-borde: #280e3f;
-    --col-label: 5fr;
+    --col-label: 2fr;
     /* ancho de la columna de las etiquetas... */
-    --col-campo: 6fr;
+    --col-campo: 3fr;
     /* ...y de los campos */
 }
 
 .form-consulta h3 {
     font-weight: 700;
-    margin-bottom: 0.9rem;
+    margin-top: 0.75rem;
+    margin-bottom: 0.6rem;
 }
 
 .form-consulta .titulo-bloque {
-    margin-top: 2rem;
+    margin-top: 1.25rem;
+}
+
+.form-consulta .opcional {
+    font-size: 0.85em;
+    opacity: 0.7;
 }
 
 /* fila: etiqueta a la izquierda, campo a la derecha */
@@ -167,7 +169,7 @@ main ul {
     grid-template-columns: var(--col-label) var(--col-campo);
     align-items: center;
     column-gap: 1rem;
-    margin-bottom: 0.7rem;
+    margin-bottom: 0.5rem;
 }
 
 .form-consulta label {
@@ -193,7 +195,7 @@ main ul {
 .form-consulta .form-control:focus {
     background-color: var(--campo-bg);
     border-color: var(--campo-borde);
-    box-shadow: 0 0 0 0.2rem rgba(253, 173, 0, 0.45);
+    box-shadow: 0 0 0 0.2rem var(--campo-foco);
     color: #280e3f;
 }
 
@@ -203,11 +205,20 @@ main ul {
     resize: vertical;
 }
 
-/* casillas: "Whatsapp ☐   E-Mail ☐", alineadas con la columna de los campos */
-.form-consulta .contacto {
+/* última línea: casillas a la izquierda + botones ocupando el resto */
+.form-consulta .pie-form {
     display: grid;
-    grid-template-columns: var(--col-label) var(--col-campo);
-    column-gap: 1rem;
+    grid-template-columns: auto 1fr;
+    align-items: center;
+    column-gap: 1.5rem;
+}
+
+/* casillas: "Whatsapp ☐   E-Mail ☐" */
+.form-consulta .contacto {
+    display: flex;
+    column-gap: 1.25rem;
+    white-space: nowrap;
+    margin: 0;
 }
 
 .form-consulta .check {
@@ -216,7 +227,7 @@ main ul {
     gap: 0.6rem;
     cursor: pointer;
     justify-self: start;
-    min-height: 2.75rem;
+    min-height: 2.25rem;
     /* área táctil cómoda */
 }
 
@@ -238,16 +249,15 @@ main ul {
 }
 
 .form-consulta .form-check-input:focus {
-    box-shadow: 0 0 0 0.2rem rgba(253, 173, 0, 0.45);
+    box-shadow: 0 0 0 0.2rem var(--campo-foco);
 }
 
 /* botones CANCELAR / ENVIAR */
 .form-consulta .botones {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 1.25rem;
-    max-width: 82%;
-    margin: 2rem auto 0 0;
+    gap: 1rem;
+    margin: 0;
 }
 
 .form-consulta .btn-consulta {
@@ -264,13 +274,13 @@ main ul {
 
 .form-consulta .btn-consulta:hover,
 .form-consulta .btn-consulta:active {
-    background-color: rgba(253, 173, 0, 0.4);
+    background-color: var(--campo-hover);
     border-color: #280e3f;
     color: #280e3f;
 }
 
 .form-consulta .btn-consulta:focus-visible {
-    box-shadow: 0 0 0 0.2rem rgba(253, 173, 0, 0.55);
+    box-shadow: 0 0 0 0.2rem var(--campo-foco);
 }
 
 /* ---- Responsive del formulario ---- */
@@ -280,18 +290,20 @@ main ul {
 
     .form-consulta .campo {
         grid-template-columns: 1fr;
-        row-gap: 0.3rem;
-        margin-bottom: 1rem;
+        row-gap: 0.25rem;
+        margin-bottom: 0.75rem;
+    }
+
+    .form-consulta .pie-form {
+        grid-template-columns: 1fr;
+        row-gap: 0.75rem;
     }
 
     .form-consulta .contacto {
-        display: flex;
-        flex-wrap: wrap;
         column-gap: 2rem;
     }
 
     .form-consulta .botones {
-        max-width: 100%;
         gap: 0.9rem;
     }
 }
@@ -302,4 +314,17 @@ main ul {
         --col-label: 1fr;
         --col-campo: 1.1fr;
     }
+
+    /* acá el formulario es angosto: casillas arriba, botones debajo */
+    .form-consulta .pie-form {
+        grid-template-columns: 1fr;
+        row-gap: 0.75rem;
+    }
+}
+
+/* El reset global (* { margin: 0 auto }) centraba las columnas y cada sección
+   arrancaba en un borde distinto según el ancho. Así todas empiezan en el mismo borde. */
+main > section.row > [class*="col"] {
+    margin-left: 0;
+    margin-right: 0;
 }
