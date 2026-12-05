@@ -177,14 +177,24 @@ section .wave {
   transition: 0.5s;
 }
 
+/* Ondas: tres capas blancas que se desplazan de costado.
+   Cada capa tapa el amarillo desde arriba hasta su borde ondulado;
+   los bordes quedan casi al mismo nivel, separados ~10vh entre sí. */
 section .wave span {
-  content: "";
+  --alto: 70vh;        /* hasta dónde baja la capa */
+  --amplitud: 7vh;     /* alto de la ola */
   position: absolute;
-  width: 325vh;
-  height: 325vh;
   top: 0;
-  left: 50%;
-  transform: translate(-20%, -95%);
+  left: 0;
+  /* dos olas de ancho (para el loop sin cortes); cada ola mide una pantalla y nunca menos
+     de 1000px, así en celular no quedan empinadas */
+  width: calc(2 * max(100vw, 1000px));
+  height: var(--alto);
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1000 100' preserveAspectRatio='none'%3E%3Cpath fill='%23fff' d='M0 0H1000V50C875 100 625 100 500 50C375 0 125 0 0 50Z'/%3E%3C/svg%3E") left bottom / 50% var(--amplitud) repeat-x,
+    linear-gradient(#fff, #fff) left top / 100% calc(100% - var(--amplitud) + 1px) no-repeat;
+  animation: ola 14s linear infinite;
+  will-change: transform;
 }
 
 .content {
@@ -192,31 +202,48 @@ section .wave span {
   z-index: 1;
 }
 
+/* capa de adelante: blanca, la más alta */
 section .wave span:nth-child(1) {
-  border-radius: 45%;
-  background: rgb(255, 255, 255);
-  animation: animate 10s linear infinite;
+  --alto: 62vh;
+  --amplitud: 6vh;
+  z-index: 3;
+  animation-duration: 12s;
 }
 
+/* capas de atrás: blanco semitransparente, 10vh y 20vh más abajo */
 section .wave span:nth-child(2) {
-  border-radius: 40%;
-  background: rgba(255, 255, 255, 0.5);
-  animation: animate 15s linear infinite;
+  --alto: 72vh;
+  --amplitud: 7vh;
+  z-index: 2;
+  opacity: 0.5;
+  background-position: 25% bottom, left top;
+  animation-duration: 18s;
+  animation-direction: reverse;
 }
 
 section .wave span:nth-child(3) {
-  border-radius: 42.5%;
-  background: rgba(255, 255, 255, 0.5);
-  animation: animate 20s linear infinite;
+  --alto: 82vh;
+  --amplitud: 8vh;
+  z-index: 1;
+  opacity: 0.35;
+  background-position: 60% bottom, left top;
+  animation-duration: 24s;
 }
 
-@keyframes animate {
+@keyframes ola {
   0% {
-    transform: translate(-50%, -75%) rotate(0deg);
+    transform: translateX(0);
   }
 
   100% {
-    transform: translate(-50%, -75%) rotate(180deg);
+    transform: translateX(-50%);
+  }
+}
+
+/* quien prefiere menos movimiento ve las ondas quietas */
+@media (prefers-reduced-motion: reduce) {
+  section .wave span {
+    animation: none;
   }
 }
 
