@@ -207,27 +207,27 @@ section .wave span:nth-child(1) {
   --alto: 45vh;
   --amplitud: 8vh;
   z-index: 3;
-  animation-duration: 10s;
+  animation-duration: 8s;
 }
 
 /* capas de atrás: blanco semitransparente, 10vh y 20vh más abajo */
 section .wave span:nth-child(2) {
-  --alto: 52vh;
+  --alto: 50vh;
   --amplitud: 9vh;
   z-index: 2;
   opacity: 0.5;
   background-position: 25% bottom, left top;
-  animation-duration: 15s;
+  animation-duration: 12s;
   animation-direction: reverse;
 }
 
 section .wave span:nth-child(3) {
-  --alto: 62vh;
+  --alto: 55vh;
   --amplitud: 10vh;
   z-index: 1;
   opacity: 0.35;
   background-position: 60% bottom, left top;
-  animation-duration: 20s;
+  animation-duration: 15s;
 }
 
 @keyframes ola {
