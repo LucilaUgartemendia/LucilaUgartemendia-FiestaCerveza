@@ -2,9 +2,6 @@ header {
     margin: 0%;
 }
 
-/* ---------------------------------- HERO (foto + logo) ---------------------------------- */
-/* El logo ahora vive DENTRO del hero y se centra con flexbox (antes estaba "absolute" con
-   top en vh y márgenes en %, y en celular quedaba corrido a la izquierda). */
 .hero {
     display: flex;
     align-items: center;
@@ -43,8 +40,7 @@ main h1 {
 }
 
 
-/* ------------------------- BANNER: imagen + cuenta regresiva + lugar ------------------------- */
-/* Imagen a todo el ancho de la pantalla, con el texto superpuesto y centrado encima. */
+/* ------------------------- cuenta regresiva ------------------------- */
 .banner {
     position: relative;
     width: 100vw;
@@ -151,7 +147,7 @@ main h1 {
 }
 
 
-/* ------------------------------ Textos "Vuelve la fiesta" ------------------------------ */
+/* ------------------------------ Vuelve la fiesta ------------------------------ */
 main .container {
     margin-top: clamp(2rem, 7vw, 6rem);
 }
