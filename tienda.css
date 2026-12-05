@@ -240,13 +240,6 @@ section .wave span:nth-child(3) {
   }
 }
 
-/* quien prefiere menos movimiento ve las ondas quietas */
-@media (prefers-reduced-motion: reduce) {
-  section .wave span {
-    animation: none;
-  }
-}
-
 
 
 
