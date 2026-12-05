@@ -213,7 +213,7 @@ section .wave span:nth-child(1) {
 /* capas de atrás: blanco semitransparente, 10vh y 20vh más abajo */
 section .wave span:nth-child(2) {
   --alto: 52vh;
-  --amplitud: 12vh;
+  --amplitud: 10vh;
   z-index: 2;
   opacity: 0.5;
   background-position: 25% bottom, left top;
