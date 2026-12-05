@@ -222,7 +222,7 @@ section .wave span:nth-child(2) {
 }
 
 section .wave span:nth-child(3) {
-  --alto: 60vh;
+  --alto: 66vh;
   --amplitud: 14vh;
   z-index: 1;
   opacity: 0.35;
